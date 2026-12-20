@@ -1,0 +1,31 @@
+# Laya decision service on the GPU. If it keeps failing (e.g. GPU device missing), laya-cpu takes over.
+[Unit]
+Description=Laya decision service (GPU)
+OnFailure=laya-cpu.service
+# Stop the backup first and wait for it, so the two never race for port 8790.
+Conflicts=laya-cpu.service
+After=laya-cpu.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Container]
+Image=localhost/laya:home-v1
+ContainerName=laya
+PublishPort=127.0.0.1:8790:8000
+Volume=%h/.local/share/svengali-remote/laya/current:/models/home:ro
+AddDevice=nvidia.com/gpu=all
+Environment=LAYA_REQUIRE_CUDA=1
+NoNewPrivileges=true
+DropCapability=all
+
+[Service]
+Restart=always
+RestartSec=10
+RestartPreventExitStatus=2 126
+
+[Install]
+WantedBy=default.target
+
+[Quadlet]
+# Loopback only: skip the wait-for-network-online that times out (90 s) on this PC.
+DefaultDependencies=false

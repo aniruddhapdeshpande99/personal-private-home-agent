@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Home</title>
+<style>
+:root{--bg:#17110f;--card:#231915;--line:#3a2a22;--fg:#f4e6dc;--dim:#a8918a;--acc:#ff8a3d;--ok:#7bd88f;--bad:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+header h1{font-size:19px;margin:0;flex:1}
+header button.pill{min-height:30px;padding:4px 10px;font-size:13px;border-radius:99px;color:var(--fg)}header .pill.good{color:var(--ok)}header .pill.warn{color:var(--bad)}
+.pill{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.pill.good{color:var(--ok);border-color:#2f5a38}.pill.warn{color:var(--bad);border-color:#5a2f2f}
+main{flex:1;overflow:hidden;position:relative}
+section{position:absolute;inset:0;overflow-y:auto;padding:12px 14px 20px;display:none;flex-direction:column;gap:10px}
+section.on{display:flex}
+#chat{padding:0}
+#log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.me{align-self:flex-end;background:#4a2a18;padding:9px 13px;border-radius:16px 16px 4px 16px;max-width:80%;white-space:pre-wrap}
+.bot{align-self:flex-start;background:var(--card);padding:9px 13px;border-radius:16px 16px 16px 4px;max-width:85%;border:1px solid var(--line);white-space:pre-wrap}
+.bot a{color:var(--acc);display:inline-block;margin-top:6px;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--fg);background:#2c1f19;border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:42px}
+button.p{background:var(--acc);color:#1b0f08;border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.5}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px}
+.quick button{border-radius:99px;font-size:14px;min-height:36px;padding:6px 12px;white-space:nowrap}
+form{display:flex;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line)}
+input[type=text]{flex:1;font:inherit;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--fg)}
+.cam{position:relative;margin-top:8px;cursor:pointer}.cam img{display:block;width:100%;max-width:320px;border-radius:10px}
+.cam .play{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:99px}
+.camfull{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:50}
+.camfull img{max-width:100%;max-height:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.row{display:flex;align-items:center;gap:10px}.row .t{flex:1;min-width:0}
+.t b{display:block;font-size:15px}.t span{font-size:13px;color:var(--dim)}
+.h{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:6px 2px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:#5a4a44;flex:none}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.sw{width:56px;height:34px;border-radius:99px;background:#3a2a22;position:relative;border:0;padding:0;min-height:0;flex:none}
+.sw::after{content:"";position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:#8a7a72;transition:left .15s}
+.sw.on{background:var(--acc)}.sw.on::after{left:27px;background:#1b0f08}
+input[type=range]{width:100%;accent-color:var(--acc);margin-top:10px}
+.colors{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
+.colors button{width:38px;height:38px;min-height:0;border-radius:50%;padding:0;border:2px solid #0000}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border-radius:99px;font-size:14px;min-height:36px;padding:6px 12px}
+.pair{display:flex;gap:8px}.pair button{flex:1}
+.room.hl{outline:2px solid var(--acc)}
+pre{white-space:pre-wrap;font-size:12px;color:var(--dim);margin:6px 0 0}
+.msg{font-size:14px;color:var(--dim)}
+.busy{opacity:.5;pointer-events:none}
+a.pill{text-decoration:none;color:var(--acc)}
+nav{display:flex;border-top:1px solid var(--line);padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);background:var(--bg)}
+nav button{flex:1;background:none;border:0;color:var(--dim);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px}
+nav button b{font-size:20px;font-weight:400}nav button.on{color:var(--acc)}
+/* Home tab: the lights plugin's popup */
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.seg button{border:0;border-radius:0;min-height:38px;padding:6px 12px;background:none}.seg button.on{background:var(--acc);color:#1b0f08;font-weight:600}
+.seg.tabs{display:flex}.seg.tabs button{flex:1}.seg.dim{opacity:.45}
+.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-height:40px}.presets button{flex:none;white-space:nowrap}.presets button.on,.chips button.on{background:var(--acc);color:#1b0f08;border-color:var(--acc)}
+.map{padding:8px;display:flex;justify-content:center}.map svg{touch-action:manipulation}
+.map .floor{fill:#f4e6dc;fill-opacity:.08}.map .furn{fill:#f4e6dc;fill-opacity:.2}
+.map .flabel{color:var(--fg);opacity:.6;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;line-height:1.15;transform-origin:top left}.map .flabel span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.map .ring{stroke:var(--fg);stroke-opacity:.45;stroke-width:1.5}.map .ring.sel{stroke-opacity:1;stroke-width:2.5}
+.map .num{fill:var(--fg);font-weight:600}.map .q{fill:var(--acc);font-size:13px;font-weight:700}
+.strip{display:flex;flex-direction:column;gap:10px}.strip .row{display:flex;align-items:center;gap:8px}
+.strip .grow{flex:1}.strip input[type=range]{flex:1;margin:0}.num{min-width:38px;text-align:right}
+.swatch{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;flex:none;transition:transform .08s}
+.swatch:active{transform:scale(.85)}
+.swatch.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.picker{display:flex;flex-direction:column;align-items:center;gap:8px}.picker input{width:100%}
+.wheel{width:200px;height:200px;border-radius:50%;touch-action:none}
+.thermo{display:flex;flex-direction:column;align-items:center;gap:10px}.thermo .row{display:flex;align-items:center;gap:10px}
+.row.center{justify-content:center}button.big{font-size:22px;min-width:52px}
+.dial{width:240px;height:214px;touch-action:none}.dial.dim{opacity:.4}
+.dial .track{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round}.dial .tick{stroke:var(--dim);stroke-width:1.5}
+.dial .now{fill:var(--fg);font-size:40px;font-weight:300}.dial .doing{fill:var(--fg);font-size:14px}.dial .rep{fill:var(--dim);font-size:11px}
+.dial .handle circle{fill:var(--bg);stroke-width:3}.dial .handle text{fill:var(--fg);font-size:11px;font-weight:600}
+.dial .heat circle{stroke:var(--acc)}.dial .cool circle{stroke:var(--fg)}.dial .handle.sel circle{fill:#3a2a22}
+</style></head>
+<body>
+<header><h1 id="title">Home</h1><button class="pill" id="lockchip">🔒 …</button><button class="pill" id="tempchip">🌡 …</button><button class="pill" id="snap" aria-label="Camera snapshot">📷</button></header>
+<main>
+  <section id="chat" class="on">
+    <div id="log"></div>
+    <div class="quick">
+      <button data-q="alloff">💡 All off</button>
+      <button data-q="door">🔒 Door?</button>
+      <button data-q="temp">🌡 Temp</button>
+      <button data-q="new">↺ New chat</button>
+    </div>
+    <form id="f"><input type="text" id="t" placeholder="Ask the home…" autocomplete="off" enterkeyhint="send"><button class="p">Send</button></form>
+  </section>
+  <section id="home"></section>
+  <section id="admin"><div id="admin-static" class="chips"><span class="pill" id="p0"></span><span class="pill" id="p1"></span><span class="pill" id="p2"></span><a class="pill" id="rescue" target="_blank" rel="noopener">Rescue</a></div><div id="admin-body" class="chips" style="flex-direction:column;flex-wrap:nowrap;gap:10px"></div></section>
+</main>
+<nav>
+  <button data-tab="chat" class="on"><b>💬</b>Chat</button>
+  <button data-tab="home"><b>🏠</b>Home</button>
+  <button data-tab="admin"><b>🛠</b>Admin</button>
+</nav>
+<script src="/lights/view.js"></script>
+<script src="/lights/thermostat.js"></script>
+<script src="/lights/presets.js"></script>
+<script src="/lights/throttle.js"></script>
+<script src="/lights/revert.js"></script>
+<script src="/home.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const COLORS = {"warm white": "#ffd29a", white: "#ffffff", red: "#ff4d4d", orange: "#ff8a3d", yellow: "#ffd84d",
+                green: "#4dd68b", blue: "#4d8bff", purple: "#a05cff", pink: "#ff5cc8"};
+let tab = "chat", focusRoom = null;
+
+const RESCUE = `${location.protocol}//${location.hostname}:8444/`;  // no API call: works even if this app is broken
+$("#rescue").href = RESCUE;
+async function call(method, url, body) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);  // phone data can stall silently
+  try {
+    const r = await fetch(url, {method, signal: stop.signal, headers: body ? {"Content-Type": "application/json"} : {},
+                                body: body ? JSON.stringify(body) : undefined});
+    if (r.status === 410) return {reply: "That card has expired. Ask again."};
+    if (!r.ok) return {reply: `Something went wrong (${r.status}).`, error: r.status};
+    return await r.json();
+  } catch (e) { return {reply: "Can't reach the PC right now. Is Tailscale on? Try again.", error: "offline"}; }
+  finally { clearTimeout(timer); }
+}
+
+/* ---------- tabs ---------- */
+function show(name) {
+  tab = name;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === name));
+  $("#title").textContent = {chat: "Home", home: "Home", admin: "Admin"}[name];
+  ({chat: statusBar, home: loadHome, admin: loadAdmin})[name]();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.tab));
+
+/* ---------- cards (Yes/No), shared by all tabs ---------- */
+function cardButtons(parent, res, after) {
+  if (!res.card) return;
+  const box = el("div", "btns");
+  for (const [label, yes] of [[res.card.label, true], ["No", false]]) {
+    const b = el("button", yes ? "p" : "", label);
+    b.onclick = async () => { box.replaceChildren(el("span", "msg", "sending…")); const r = await call("POST", "/api/confirm", {id: res.card.id, yes}); box.remove(); after(r); };
+    box.append(b);
+  }
+  parent.append(box);
+}
+
+/* ---------- chat ---------- */
+function say(who, res) {
+  const b = el("div", who, typeof res === "string" ? res : res.reply);
+  if (who === "bot" && (res.room === "hall" || res.room === "bedroom")) {
+    const a = el("a", "", "Open in Home →"); a.href = "#";
+    a.onclick = e => { e.preventDefault(); focusRoom = res.room; show("home"); };
+    b.append(document.createElement("br"), a);
+  }
+  if (who === "bot") cardButtons(b, res, r => say("bot", r));
+  if (who === "bot" && res.image) b.append(camView(res.image));
+  $("#log").append(b); $("#log").scrollTop = $("#log").scrollHeight;
+}
+/* camera: a snapshot opens full size; live plays on tap and stops itself after 5 minutes */
+const LIVE_MS = 5 * 60 * 1000;
+function camView(img) {
+  const box = el("div", "cam"), pic = el("img"), note = el("div", "msg");
+  pic.src = img.src; pic.alt = img.kind === "live" ? "Camera, tap to play live" : "Camera snapshot";
+  box.append(pic);
+  if (img.kind !== "live") {
+    pic.onclick = () => { const full = el("div", "camfull"), big = el("img"); big.src = img.src; full.append(big);
+                          full.onclick = () => full.remove(); document.body.append(full); };
+    return box;
+  }
+  const badge = el("span", "play", "▶ Live"); box.append(badge, note);
+  let timer = null;
+  const stop = why => { clearTimeout(timer); timer = null; pic.src = img.src; badge.textContent = "▶ Live"; note.textContent = why || ""; };
+  box.onclick = () => {
+    if (timer) return stop("Stopped.");
+    pic.src = img.live + "?t=" + Date.now(); badge.textContent = "■ Stop"; note.textContent = "";
+    timer = setTimeout(() => stop("Live view stopped after 5 minutes."), LIVE_MS);
+  };
+  return box;
+}
+async function ask(text) { say("me", text); say("bot", await call("POST", "/api/chat", {text})); }
+$("#f").onsubmit = e => { e.preventDefault(); const t = $("#t").value.trim(); if (t) { $("#t").value = ""; ask(t); } };
+document.querySelectorAll(".quick button").forEach(b => b.onclick = async () => {
+  const q = b.dataset.q;
+  if (q === "new") { await call("POST", "/api/new"); $("#log").replaceChildren(); say("bot", "New chat. What can I do?"); return; }
+  if (q === "alloff") { say("me", "All lights off"); const r = await call("POST", "/api/home", {target: "all", power: false});
+                        say("bot", r.ok ? "All lights are off." : `That didn't work. ${r.error || ""}`); return; }
+  if (q === "door" || q === "temp") return quick(q, b.textContent);
+  ask(q);
+});
+/* shortcuts that skip Laya: Door?, Temp, the top bar's chips and camera */
+async function quick(what, label) { say("me", label); say("bot", await call("POST", "/api/quick", {what})); }
+function tempText(t) {
+  if (!t) return "🌡 ?";
+  const now = t.temp != null ? ` · ${t.temp}° now` : "";
+  if (t.mode === "auto") return `🌡 Auto ${t.heat}–${t.cool}${now}`;
+  if (t.mode === "heat") return `🌡 Heat ${t.heat}${now}`;
+  if (t.mode === "cool") return `🌡 Cool ${t.cool}${now}`;
+  return `🌡 ${t.mode ? t.mode[0].toUpperCase() + t.mode.slice(1) : "?"}${now}`;
+}
+async function statusBar() {
+  const s = await call("GET", "/api/status");
+  const lock = s.error ? null : s.lock;
+  $("#lockchip").textContent = !lock ? "🔒 ?" : lock.locked ? "🔒 Locked" : "🔓 Unlocked";
+  $("#lockchip").className = "pill " + (lock && lock.locked ? "good" : "warn");
+  $("#tempchip").textContent = tempText(s.error ? null : s.thermostat);
+}
+const toChat = () => { if (tab !== "chat") show("chat"); };
+$("#lockchip").onclick = () => { toChat(); quick("door", "🔒 Door?"); };
+$("#tempchip").onclick = () => { toChat(); quick("temp", "🌡 Temp"); };
+$("#snap").onclick = async () => { toChat(); say("me", "📷 Snapshot"); say("bot", await call("POST", "/api/camera/snap")); };
+setInterval(() => { if (!document.hidden) statusBar(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) statusBar(); });
+function systemPills(laya, qwenOn) {
+  const l = String(laya || "").split("\n");
+  $("#p1").textContent = l[0] === "active" ? "Laya · GPU" : l[1] === "active" ? "Laya · processor" : "Laya · down";
+  $("#p1").className = "pill " + (l[0] === "active" ? "good" : "warn");
+  $("#p2").textContent = qwenOn ? "Replies · Qwen" : "Replies · templates"; $("#p2").className = "pill";
+}
+
+/* ---------- admin ---------- */
+function adminCard(box, dot, title, sub, buttons) {
+  const c = el("div", "card"), row = el("div", "row"), t = el("div", "t");
+  if (dot != null) row.append(el("span", "dot " + (dot ? "ok" : "bad")));
+  t.append(el("b", "", title), el("span", "", sub)); row.append(t);
+  for (const b of buttons || []) row.append(b);
+  c.append(row); box.append(c); return c;
+}
+function btn(label, fn) { const b = el("button", "", label); b.onclick = fn; return b; }
+async function adminAsk(card, url, body) {
+  const r = await call("POST", url, body), m = el("div", "msg", r.reply); m.style.marginTop = "8px";
+  card.append(m);
+  cardButtons(m, r, res => { m.textContent = res.reply; setTimeout(() => { if (tab === "admin") loadAdmin(); }, 4000); });
+}
+async function loadAdmin() {
+  const a = await call("GET", "/api/admin"), box = $("#admin-body"), pc = a.pc || {}, sv = pc.services || {};
+  if (tab !== "admin") return;
+  const up = Object.values(sv).length && ["claude-rc", "svengali-rescue", "svengali-bridge", "app"].every(n => sv[n] === "active");
+  $("#p0").textContent = a.error ? "offline" : up ? "core services up" : "check services"; $("#p0").className = "pill " + (up ? "good" : "warn");
+  systemPills(a.laya, a.qwen_on);
+  box.replaceChildren();
+  if (a.reply) box.append(el("div", "card msg", a.reply));
+  if (a.bridge_ok === false) box.append(el("div", "card msg", "The home bridge isn't answering, so these states are unknown. Use Rescue (above)."));
+  box.append(el("div", "h", "Claude"));
+  adminCard(box, sv["claude-rc"] === "active", "Remote Control · home", sv["claude-rc"] || "unknown",
+            [btn("Restart / Log in", () => window.open(RESCUE, "_blank"))]);
+  box.append(el("div", "h", "Models"));
+  const laya = String(a.laya || "").split("\n"), gpu = laya[0] === "active", cpu = laya[1] === "active";
+  const lc = adminCard(box, gpu || cpu, "Laya", gpu ? "on the GPU" : cpu ? "on the processor (backup)" : a.bridge_ok === false ? "unknown" : "down",
+                       [btn("Retry GPU", () => adminAsk(lc, "/api/admin", {action: "laya.retry_gpu"}))]);
+  const qc = adminCard(box, null, "Natural replies (Qwen)", a.qwen_on ? "on · Superwhisper is off" : "off · switching on unloads Superwhisper", []);
+  const qs = el("button", "sw" + (a.qwen_on ? " on" : "")); qs.setAttribute("aria-label", "Natural replies");
+  qs.onclick = () => adminAsk(qc, "/api/qwen", {on: !a.qwen_on}); qc.firstChild.append(qs);
+  const w = a.whisper || {};
+  const wOff = !w.ready && (!w.phase || w.phase === "unloaded");
+  const wc = adminCard(box, !!w.ready, "Superwhisper", w.ready ? "ready" : wOff ? "off" : `${w.phase}…`, []);
+  const ws = el("button", "sw" + (w.ready ? " on" : "")); ws.setAttribute("aria-label", "Superwhisper");
+  ws.onclick = () => adminAsk(wc, "/api/whisper", {on: !w.ready}); wc.firstChild.append(ws);
+  box.append(el("div", "h", "Home"));
+  const j = a.jellyfin || {};
+  const jc = adminCard(box, !!j.server_active, "Jellyfin", j.server_active ? "running" : a.bridge_ok === false ? "unknown" : (j.mounted ? "stopped" : "stopped · media disk not mounted"),
+                       [...(j.server_active ? [btn("Open", () => window.open(`http://${location.hostname}:8096`, "_blank"))] : []),
+                        btn(j.server_active ? "Stop" : "Start", () => adminAsk(jc, "/api/admin", {action: j.server_active ? "jf.down" : "jf.up"}))]);
+  const pcc = adminCard(box, up, "PC", [pc.gpu && `GPU ${pc.gpu}`, pc.memory && `RAM ${pc.memory}`, pc.disk && `disk ${pc.disk}`].filter(Boolean).join(" · ") || "no data", []);
+  const names = Object.entries(sv).map(([n, s]) => `${n}: ${s}`).join("\n");
+  pcc.append(el("pre", "", names + ((pc.errors || []).length ? "\n\nRecent errors:\n" + pc.errors.join("\n") : "")));
+  const lg = a.log || {count: 0, bytes: 0};
+  adminCard(box, null, "Learning log", `${lg.count} requests · ${(lg.bytes / 1e6).toFixed(2)} MB · kept 30 days`,
+            [btn("Export", () => window.open("/api/admin/export", "_blank"))]);
+}
+
+say("bot", "Hi. Ask me about the lights, the door, the thermostat or Jellyfin.");
+show(["chat", "home", "admin"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "chat");  // shortcuts can open a tab: /#admin
+</script>
+</body></html>

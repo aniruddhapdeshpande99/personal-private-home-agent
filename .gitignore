@@ -1,0 +1,6 @@
+.claude/worktrees/
+__pycache__/
+.superpowers/
+.venv/
+spikes/**/ckpt-*/
+spikes/**/train.log

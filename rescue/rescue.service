@@ -1,0 +1,13 @@
+[Unit]
+Description=svengali-remote Rescue page (127.0.0.1:8781, tailnet via tailscale serve)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=PATH=%h/.local/state/omarchy/agent-accounts/bin:%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=/usr/bin/python3 -I %h/.local/share/svengali-remote/rescue.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

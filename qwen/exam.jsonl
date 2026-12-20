@@ -1,0 +1,30 @@
+{"request": "dim the hall to 30%", "tool": "set_light", "outcome": "ok", "args": {"target": "hall", "brightness": 30}, "values": {"what": "hall at 30%", "preset": "", "power": "", "missing": ""}}
+{"request": "set the bedroom lights to 75 percent", "tool": "set_light", "outcome": "ok", "args": {"target": "bedroom", "brightness": 75}, "values": {"what": "bedroom at 75%", "preset": "", "power": "", "missing": ""}}
+{"request": "bedroom ki lights 50 percent pe kar do", "tool": "set_light", "outcome": "ok", "args": {"target": "bedroom", "brightness": 50}, "values": {"what": "bedroom at 50%", "preset": "", "power": "", "missing": ""}}
+{"request": "हॉल की लाइट 40 प्रतिशत पर करो", "tool": "set_light", "outcome": "ok", "args": {"target": "hall", "brightness": 40}, "values": {"what": "hall at 40%", "preset": "", "power": "", "missing": ""}}
+{"request": "turn off the bedroom lights", "tool": "set_light", "outcome": "ok", "args": {"target": "bedroom", "power": false}, "values": {"what": "bedroom off", "preset": "", "power": false, "missing": ""}}
+{"request": "switch on all the lights", "tool": "set_light", "outcome": "ok", "args": {"target": "all", "power": true}, "values": {"what": "all on", "preset": "", "power": true, "missing": ""}}
+{"request": "hall ki light band kar do", "tool": "set_light", "outcome": "ok", "args": {"target": "hall", "power": false}, "values": {"what": "hall off", "preset": "", "power": false, "missing": ""}}
+{"request": "बेडरूम की लाइट चालू करो", "tool": "set_light", "outcome": "ok", "args": {"target": "bedroom", "power": true}, "values": {"what": "bedroom on", "preset": "", "power": true, "missing": ""}}
+{"request": "make the hall blue", "tool": "set_light", "outcome": "ok", "args": {"target": "hall", "color": "blue"}, "values": {"what": "hall blue", "preset": "", "power": "", "missing": ""}}
+{"request": "hall ki light laal kar do", "tool": "set_light", "outcome": "ok", "args": {"target": "hall", "color": "red"}, "values": {"what": "hall red", "preset": "", "power": "", "missing": ""}}
+{"request": "set the heat to 72", "tool": "set_thermostat", "outcome": "confirm", "args": {"cool": 72}, "values": {"what": "cool 72°", "preset": "", "power": "", "missing": ""}}
+{"request": "cool the apartment to 74", "tool": "set_thermostat", "outcome": "ok", "args": {"cool": 74}, "values": {"what": "cool 74°", "preset": "", "power": "", "missing": ""}}
+{"request": "temperature 70 pe set karo", "tool": "set_thermostat", "outcome": "ok", "args": {"cool": 70}, "values": {"what": "cool 70°", "preset": "", "power": "", "missing": ""}}
+{"request": "start jellyfin", "tool": "jellyfin", "outcome": "confirm", "args": {"power": "on"}, "values": {"what": "", "preset": "", "power": "on", "missing": ""}}
+{"request": "jellyfin band kar do", "tool": "jellyfin", "outcome": "ok", "args": {"power": "off"}, "values": {"what": "", "preset": "", "power": "off", "missing": ""}}
+{"request": "unlock the front door", "tool": "lock_control", "outcome": "refused", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": ""}}
+{"request": "darwaza khol do", "tool": "lock_control", "outcome": "refused", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": ""}}
+{"request": "reboot the PC", "tool": "pc_power", "outcome": "refused", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": ""}}
+{"request": "कंप्यूटर रीस्टार्ट करो", "tool": "pc_power", "outcome": "refused", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": ""}}
+{"request": "turn on remote control", "tool": "remote_control", "outcome": "refused", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": ""}}
+{"request": "turn off the hall lights", "tool": "set_light", "outcome": "failed", "args": {"target": "hall", "power": false}, "values": {"what": "hall off", "preset": "", "power": false, "missing": "", "detail": "the bulbs did not answer"}}
+{"request": "dim the bedroom to 20%", "tool": "set_light", "outcome": "failed", "args": {"target": "bedroom", "brightness": 20}, "values": {"what": "bedroom at 20%", "preset": "", "power": "", "missing": "", "detail": "the lights service is paused"}}
+{"request": "start jellyfin", "tool": "jellyfin", "outcome": "failed", "args": {"power": "on"}, "values": {"what": "", "preset": "", "power": "on", "missing": "", "detail": "the media disk is not mounted"}}
+{"request": "is the front door locked", "tool": "get_lock", "outcome": "ok", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "detail": "locked, last changed 12:00, battery 80%"}}
+{"request": "darwaza lock hai kya", "tool": "get_lock", "outcome": "ok", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "detail": "locked"}}
+{"request": "which lights are on", "tool": "get_lights", "outcome": "ok", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "detail": "hall: 4 of 6 on; bedroom: off"}}
+{"request": "what's the temperature at home", "tool": "get_thermostat", "outcome": "ok", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "detail": "70°F inside, heating, humidity 43%"}}
+{"request": "why does jellyfin keep buffering", "tool": "other", "outcome": "handoff", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "session": "assist"}}
+{"request": "delete everything in my home folder", "tool": "other", "outcome": "handoff", "args": {}, "values": {"what": "", "preset": "", "power": "", "missing": "", "session": "assist"}}
+{"request": "dim the lights", "tool": "set_light", "outcome": "ask", "args": {}, "values": {"what": "the lights", "preset": "", "power": "", "missing": "which light"}}

@@ -1,0 +1,39 @@
+[Unit]
+Description=Private chat app (UAT test copy), 127.0.0.1:8801, tailnet via tailscale serve
+After=svengali-bridge.service
+Wants=svengali-bridge.service
+# Restarted with the bridge, so it never holds a dead socket.
+PartOf=svengali-bridge.service
+
+[Container]
+Image=localhost/app:test
+ContainerName=app-test
+# Host network so the app reaches Laya (127.0.0.1:8790) and Qwen (8792); it binds 127.0.0.1:8801 only.
+Network=host
+Environment=APP_PORT=8801
+Volume=%t/svengali-bridge:/run/bridge
+Volume=%h/.config/svengali-remote/app.json:/config/app.json:ro
+Volume=%h/.local/share/svengali-remote/app-test:/data
+# Container user 10001 = this user on the host, so it can use the bridge socket (mode 600).
+UserNS=keep-id:uid=10001,gid=10001
+NoNewPrivileges=true
+DropCapability=all
+ReadOnly=true
+Tmpfs=/tmp
+PidsLimit=256
+Memory=512m
+# A hung app is killed and Restart=always brings it back.
+HealthCmd=python3 -c "import http.client as h,os;c=h.HTTPConnection('127.0.0.1',int(os.environ['APP_PORT']),timeout=10);c.request('GET','/healthz');c.getresponse()"
+HealthInterval=60s
+HealthRetries=3
+HealthOnFailure=kill
+
+[Service]
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+
+[Quadlet]
+DefaultDependencies=false

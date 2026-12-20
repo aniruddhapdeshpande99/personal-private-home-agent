@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Part 3 mock</title>
+<style>
+:root{--bg:#17110f;--card:#231915;--line:#3a2a22;--fg:#f4e6dc;--dim:#a8918a;--acc:#ff8a3d;--ok:#7bd88f;--warn:#ffcc66;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:#0d0908;font:15px/1.35 system-ui,-apple-system,sans-serif;color:var(--fg);display:flex;gap:28px;padding:28px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:36px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.cap{position:absolute;top:-24px;left:8px;color:var(--dim);font-size:13px}
+.top{padding:18px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;margin:0;flex:1}.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--dim)}
+.pill.on{color:var(--ok);border-color:#2f5a38}
+.body{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.me{align-self:flex-end;background:#4a2a18;padding:9px 13px;border-radius:16px 16px 4px 16px;max-width:78%}
+.bot{align-self:flex-start;background:var(--card);padding:9px 13px;border-radius:16px 16px 16px 4px;max-width:82%;border:1px solid var(--line)}
+.bot small{display:block;color:var(--dim);font-size:11px;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:8px}.b{padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:#2c1f19;color:var(--fg);font-size:14px}
+.b.p{background:var(--acc);color:#1b0f08;border-color:var(--acc);font-weight:600}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.q{font-size:13px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.input{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}.input div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--dim)}
+.tabs{display:flex;border-top:1px solid var(--line);padding:8px 0 20px}.tab{flex:1;text-align:center;font-size:12px;color:var(--dim)}.tab b{display:block;font-size:18px;margin-bottom:2px}.tab.a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.row{display:flex;align-items:center;gap:8px}.row .t{flex:1}.t b{display:block;font-size:14px}.t span{font-size:12px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}.dot.w{background:var(--warn)}.dot.off{background:#5a4a44}
+.sw{width:42px;height:24px;border-radius:99px;background:#3a2a22;position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8a7a72}
+.sw.on{background:var(--acc)}.sw.on::after{left:21px;background:#1b0f08}
+.sb{font-size:12px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#2c1f19}
+.h{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:4px 2px 0}
+</style></head><body>
+
+<div class="phone"><div class="cap">1 · Chat (live app shortcut)</div>
+ <div class="top"><h1>Home</h1><span class="pill">Laya · GPU</span><span class="pill">Replies · templates</span></div>
+ <div class="body">
+  <div class="me">dim the hall to 30%</div>
+  <div class="bot">Hall is at 30% now.<small>set brightness · hall · 0.95</small></div>
+  <div class="me">jellyfin chalu karo</div>
+  <div class="bot">Turn Jellyfin on?<div class="btns"><span class="b p">Yes</span><span class="b">No</span></div></div>
+  <div class="me">why does jellyfin keep buffering</div>
+  <div class="bot">This needs Claude. Send it to the assist session?<small>hard → Sonnet · nothing runs until you tap</small>
+   <div class="btns"><span class="b p">Send</span><span class="b">No</span></div></div>
+  <div class="me">unlock the front door</div>
+  <div class="bot">I can only check the door lock, not change it. It's locked.</div>
+ </div>
+ <div class="quick"><span class="q">💡 All off</span><span class="q">🔒 Door?</span><span class="q">🌡 Temp</span><span class="q">📷 Snapshot</span><span class="q">↺ New chat</span></div>
+ <div class="input"><div>Ask the home…</div><span class="b p">Send</span></div>
+ <div class="tabs"><div class="tab a"><b>💬</b>Chat</div><div class="tab"><b>🏠</b>Home</div><div class="tab"><b>🛠</b>Admin</div></div>
+</div>
+
+<div class="phone"><div class="cap">2 · Admin (inside the same app; replaces Rescue day to day)</div>
+ <div class="top"><h1>Admin</h1><span class="pill on">all 15 checks pass</span></div>
+ <div class="body" style="gap:8px">
+  <div class="h">Claude</div>
+  <div class="card row"><span class="dot"></span><div class="t"><b>Remote Control · home</b><span>running · login ends in 27 days (Jan 10)</span></div><span class="sb">Restart</span><span class="sb">Log in</span></div>
+  <div class="card row"><span class="dot off"></span><div class="t"><b>Sessions</b><span>assist (idle) · agent-dev · custom</span></div><span class="sb">Open</span></div>
+  <div class="h">Models</div>
+  <div class="card row"><span class="dot"></span><div class="t"><b>Laya</b><span>GPU · home-v3 · 25 ms</span></div><span class="sb">Retry GPU</span></div>
+  <div class="card row"><div class="t"><b>Natural replies (Qwen)</b><span>off · switching on unloads Superwhisper</span></div><span class="sw"></span></div>
+  <div class="card row"><div class="t"><b>Superwhisper</b><span>ready · 3.3 GB on the GPU</span></div><span class="sw on"></span></div>
+  <div class="h">Home</div>
+  <div class="card row"><span class="dot off"></span><div class="t"><b>Jellyfin</b><span>stopped · media disk not mounted</span></div><span class="sb">Start</span></div>
+  <div class="card row"><span class="dot"></span><div class="t"><b>PC</b><span>GPU 5.2/8 GB · 62 °C · disk 41% · up 4 h</span></div><span class="sb">Snapshot</span></div>
+  <div class="card row"><div class="t"><b>Learning log</b><span>14 requests · 0.2 MB · kept 30 days</span></div><span class="sb">Export</span></div>
+ </div>
+ <div class="tabs"><div class="tab"><b>💬</b>Chat</div><div class="tab"><b>🏠</b>Home</div><div class="tab a"><b>🛠</b>Admin</div></div>
+</div>
+
+<div class="phone" style="width:300px;height:auto;padding:18px;gap:10px;justify-content:flex-start"><div class="cap">3 · How it fits</div>
+ <div class="card"><b>Shortcuts on the iPhone</b><br><span style="color:var(--dim);font-size:13px">• <b>Home</b> → http://pc (Chat · Home · Admin)<br>• <b>Home test</b> → :8080 (UAT copy)<br>• <b>Camera</b> → camera page, live 720p, closes at 5 min (part 5)</span></div>
+ <div class="card"><b>Log in card</b><br><span style="color:var(--dim);font-size:13px">"Log in" opens a sign-in link, then a box for the code. The code goes straight to Claude's login and is never shown to any model or saved.</span></div>
+ <div class="card"><b>Home tab</b><br><span style="color:var(--dim);font-size:13px">Part 7: your svengali.lights panel — room grid with furniture, each light, presets.</span></div>
+ <div class="card"><b>Rescue :8444</b><br><span style="color:var(--dim);font-size:13px">Stays as a hidden emergency backup if the app itself is down.</span></div>
+ <div class="card"><b>Look</b><br><span style="color:var(--dim);font-size:13px">Dark, warm orange (your Yuyake theme). Big tap targets; works one-handed.</span></div>
+</div>
+</body></html>

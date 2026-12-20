@@ -1,0 +1,24 @@
+eval items 30 from spikes/laya-baseline/exam.jsonl (skipped {}, 0 overlapping training/calibration items)
+train items 454, calibration items 50, eval items 30 (spikes/laya-baseline/exam.jsonl), skipped {}, device cpu
+optimizer budget: 454 train item(s), effective batch up to 64 (micro_batch 4 x grad_accum 16), 32 optimizer updates over 4 epoch(s)
+epoch 1/4 step 100 loss 2.1888
+epoch 1/4 mean loss 1.1117
+epoch 2/4 step 100 loss 1.3508
+epoch 2/4 mean loss 0.4860
+epoch 3/4 step 100 loss 1.4098
+epoch 3/4 mean loss 0.2477
+epoch 4/4 step 100 loss 0.2607
+epoch 4/4 mean loss 0.3138
+
+=== Evaluation (before vs after fine-tuning on 30 held-out items from spikes/laya-baseline/exam.jsonl) ===
+Metric                 Before         After          Delta         
+-----------------------------------------------------------------
+Accuracy               0.6667         0.9000         +0.2333       
+Loss                   1.6667         0.5106         -1.1561       
+ECE                    0.2820         0.0943         -0.1877       
+Brier (multi-class)    0.5565         0.1896         -0.3669       
+Brier (top-1)          0.2270         0.0923         -0.1347       
+Mean Confidence        0.8297         0.9943         +0.1646       
+-----------------------------------------------------------------
+
+Training complete! Model saved to spikes/laya-baseline/ckpt-full

@@ -1,0 +1,22 @@
+# Processor backup for Laya: started by laya.service's OnFailure. Same image, model and port; no GPU.
+[Unit]
+Description=Laya decision service (processor backup)
+Conflicts=laya.service
+
+[Container]
+Image=localhost/laya:home-v1
+ContainerName=laya-cpu
+PublishPort=127.0.0.1:8790:8000
+Volume=%h/.local/share/svengali-remote/laya/current:/models/home:ro
+Environment=LAYA_THREADS=4
+NoNewPrivileges=true
+DropCapability=all
+
+[Service]
+Restart=always
+RestartSec=10
+RestartPreventExitStatus=2
+
+[Quadlet]
+# Loopback only: skip the wait-for-network-online that times out (90 s) on this PC.
+DefaultDependencies=false

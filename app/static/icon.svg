@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="40%" r="72%"><stop offset="0" stop-color="#3a2418"/><stop offset="1" stop-color="#120c0a"/></radialGradient>
+ <radialGradient id="gold" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".45" stop-color="#ff8a3d"/><stop offset="1" stop-color="#a8400c"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".75"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b991"/><stop offset="1" stop-color="#b9805a"/></linearGradient>
+ <linearGradient id="horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9c7a6"/><stop offset="1" stop-color="#fbf3e3"/></linearGradient>
+ <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e9df"/><stop offset="1" stop-color="#c4ad97"/></linearGradient>
+ <!-- left half of everything symmetric; the right half is the same, mirrored -->
+ <g id="half">
+  <g transform="translate(190 150) scale(.75) translate(-190 -150)">
+  <path d="M176 166 C140 156 112 132 104 98 C98 72 102 46 112 24 C120 58 138 92 168 116 C184 128 196 138 204 150 Z" fill="url(#horn)" stroke="#7a5a3c" stroke-width="4"/>
+  <path d="M150 150 C158 136 172 126 186 122" stroke="#6b4a2e" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M136 138 C142 122 154 112 166 106" stroke="#6b4a2e" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="163" cy="246" rx="15" ry="27" fill="#b9805a"/>
+ </g>
+ <g id="brow"><path d="M182 210 Q210 192 242 214" stroke="#ddd0bf" stroke-width="15" fill="none" stroke-linecap="round"/></g>
+ <g id="stache"><path d="M256 284 C236 278 210 288 198 310 C192 328 186 346 176 360 C202 352 216 334 228 318 C238 306 248 300 256 300 Z" fill="#f4e9df" stroke="#b8a08a" stroke-width="3"/></g>
+ <g id="strands"><path d="M204 330 Q220 386 240 440 M226 322 Q236 380 248 456" stroke="#b8a08a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<use xlink:href="#half"/><use xlink:href="#half" transform="matrix(-1 0 0 1 512 0)"/>
+<path d="M256 120 C312 120 346 154 348 206 C350 240 346 268 338 292 L174 292 C166 268 162 240 164 206 C166 154 200 120 256 120 Z" fill="url(#skin)"/>
+<path d="M245 150V180M267 150V180M245 150L267 164M267 150L245 164" stroke="#d9672a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<use xlink:href="#brow"/><use xlink:href="#brow" transform="matrix(-1 0 0 1 512 0)"/>
+<circle cx="213" cy="238" r="40" fill="url(#glow)"/>
+<ellipse cx="213" cy="238" rx="24" ry="16" fill="#1b0f08"/>
+<circle cx="213" cy="238" r="13" fill="url(#gold)"/><ellipse cx="213" cy="238" rx="3.5" ry="8.5" fill="#1b0f08"/><circle cx="209" cy="233" r="3" fill="#fff"/>
+<rect x="276" y="222" width="46" height="32" rx="5" fill="#0e1a24" stroke="#7fd3ff" stroke-width="4"/>
+<path d="M285 232 l7 5 -7 5" stroke="#7fd3ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 244 h12" stroke="#7fd3ff" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M256 226 C251 250 245 266 241 278 Q256 288 271 278 C267 266 261 250 256 226 Z" fill="#a96f48"/>
+<path d="M166 268 C162 332 186 402 222 444 L256 494 L290 444 C326 402 350 332 346 268 C330 282 300 288 256 288 C212 288 182 282 166 268 Z" fill="url(#beard)"/>
+<use xlink:href="#strands"/><use xlink:href="#strands" transform="matrix(-1 0 0 1 512 0)"/>
+<use xlink:href="#stache"/><use xlink:href="#stache" transform="matrix(-1 0 0 1 512 0)"/>
+<circle cx="256" cy="498" r="9" fill="none" stroke="#ffc83d" stroke-width="5"/>
+</svg>

@@ -1,0 +1,13 @@
+# Private chat app: FastAPI on 127.0.0.1 (host network), talks to the host only through the bridge socket.
+# python:3.12-slim and uv 0.9.30, pinned by digest for reproducible builds
+FROM docker.io/library/python:3.12-slim@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+COPY --from=ghcr.io/astral-sh/uv@sha256:538e0b39736e7feae937a65983e49d2ab75e1559d35041f9878b7b7e51de91e4 /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PROJECT_ENVIRONMENT=/opt/venv PATH=/opt/venv/bin:$PATH PYTHONPATH=/srv
+WORKDIR /srv/app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project && rm -rf /root/.cache
+COPY . ./
+RUN useradd --system --uid 10001 --home /srv laya-app
+USER 10001
+WORKDIR /srv
+CMD ["sh", "-c", "exec uvicorn app.main:from_env --factory --host 127.0.0.1 --port ${APP_PORT:-8800} --no-server-header"]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Private Home Agent chat tools: how one message flows</title>
+<style>
+:root{--bg:#17110f;--card:#231915;--line:#3a2a22;--fg:#f4e6dc;--dim:#a8918a;--acc:#ff8a3d;--ok:#7bd88f;--warn:#ffcc66;--bad:#ff6b6b;--q:#b48cff;--l:#7fd3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 -apple-system,system-ui,sans-serif;padding:14px}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:var(--dim);font-size:12px;margin-bottom:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 4px}
+.step h2{font-size:14px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.n{background:var(--acc);color:#1b0f08;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.where{font-size:11px;color:var(--dim);margin-left:auto;text-align:right}
+pre{margin:6px 0 0;background:#120c0a;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:11.5px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#e9d8c9}
+.arrow{color:var(--dim);text-align:center;font-size:12px;margin:2px 0 4px}
+.laya{border-color:#2c5468}.laya .n{background:var(--l)}
+.qwen{border-color:#4a3a6e}.qwen .n{background:var(--q)}
+.tag{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--dim)}
+.on{color:var(--q);border-color:#4a3a6e}.off{color:var(--warn);border-color:#5a4a22}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.split>div{background:#120c0a;border:1px solid var(--line);border-radius:8px;padding:7px}
+.split b{font-size:12px}
+.note{font-size:12px;color:var(--dim);margin-top:4px}
+.never{border-color:#5a2a2a}
+ul{margin:4px 0 0;padding-left:18px}li{margin:2px 0}
+</style></head><body>
+<h1>Personal Private Home Agent chat tools: how one message flows</h1>
+<div class="sub">Proposed design. Example: “Set thermostat to auto 70 - 80”. Everything runs on the PC; only the final command reaches SmartRent.</div>
+
+<div class="step"><h2><span class="n">1</span>iPhone Safari<span class="where">phone → Tailscale</span></h2>
+You type the message. The page sends only the text.
+<pre>POST http://pc/api/chat
+{"text": "Set thermostat to auto 70 - 80"}</pre>
+<div class="note">Tailscale adds who you are (<code>Tailscale-User-Login</code>); nobody else can reach the PC.</div></div>
+<div class="arrow">▼ tailscale serve :80 → 127.0.0.1:8800</div>
+
+<div class="step"><h2><span class="n">2</span>Personal Private Home Agent app: quick checks<span class="where">app container</span></h2>
+<ul><li>Owner and Origin checked; text cut to 2,000 characters.</li>
+<li>Preset name in the text? → <code>apply_preset</code> straight away (no Laya).</li>
+<li>Words Laya never learned swapped: “AC”, “aircon” → “thermostat”.</li></ul></div>
+<div class="arrow">▼ only the message text, no history, no identity</div>
+
+<div class="step laya"><h2><span class="n">3</span>Laya: picks the tool and its fixed-list choices<span class="where">laya container · GPU · ~25 ms</span></h2>
+Laya answers multiple-choice questions, each with a confidence.
+<pre>→ POST 127.0.0.1:8790/v1/systemone
+{"state": "Set thermostat to auto 70 - 80", "model": "home",
+ "questions": {"tool":   [set_light, apply_preset, save_preset, set_thermostat,
+                          get_lights, get_lock, get_thermostat, claude.handoff, other],
+               "target": [9 bulbs, hall, bedroom, all, none],
+               "mode":   [heat, cool, auto, off, none],
+               "fan":    [auto, on, none],
+               "color":  [9 colours, none],  "white": [warm, neutral, cool, none],
+               "effort": [simple, hard]}}
+← {"tool": "set_thermostat" 0.95, "mode": "auto" 0.93, "fan": "none", "target": "none", …}</pre>
+<div class="note">Below the confidence bar → Personal Private Home Agent asks you, or offers <code>claude.handoff</code>.</div></div>
+<div class="arrow">▼</div>
+
+<div class="step"><h2><span class="n">4</span>Rules read the numbers<span class="where">app</span></h2>
+Only numbers come from rules: percentages, temperatures and ranges.
+<pre>"auto 70 - 80"  →  heat 70, cool 80</pre>
+The tool call (Laya decided the tool and choices; rules gave the numbers):
+<pre>set_thermostat {"mode": "auto", "heat": 70, "cool": 80}</pre></div>
+<div class="arrow">▼</div>
+
+<div class="step"><h2><span class="n">5</span>Safety check<span class="where">app</span></h2>
+<ul><li>Arguments checked again against the schema (bulb names, ranges, modes).</li>
+<li>Lights → run now. Thermostat and save preset → <b>Yes card</b>. Lock → read only.</li>
+<li>The card's words come from a template, never from Qwen:</li></ul>
+<pre>“Set the thermostat to Auto, heat 70, cool 80?”   [Yes] [No]</pre></div>
+<div class="arrow">▼ you tap Yes → POST /api/confirm</div>
+
+<div class="step"><h2><span class="n">6</span>Home bridge runs the fixed command<span class="where">bridge service · Unix socket</span></h2>
+<pre>/run/bridge/bridge.sock
+{"action": "thermostat.apply", "args": {"mode": "auto", "heat": 70, "cool": 80}}
+→ lights --json thermostat mode auto
+→ lights --json thermostat heat 70
+→ lights --json thermostat cool 80        (no shell; allow-list only)</pre>
+<div class="note">→ SmartRent cloud → thermostat. The result comes back as {"ok": true, …}.</div></div>
+<div class="arrow">▼</div>
+
+<div class="step"><h2><span class="n">7</span>Reply<span class="where">app · Qwen only when you switch it on</span></h2>
+<div class="split">
+<div><b><span class="tag off">Qwen off</span> Templates</b><br>One of three wordings, picked at random:
+<pre>“Thermostat is on Auto, 70–80°.”
+“Done: Auto, heat 70, cool 80.”
+“Set to Auto between 70 and 80°.”</pre></div>
+<div><b><span class="tag on">Qwen on</span> Natural reply</b><br>Qwen only talks back. It gets the condensed decision:
+<pre>{"request": "Set thermostat to auto 70 - 80",
+ "did": "set_thermostat",
+ "args": {"mode": "auto", "heat": 70, "cool": 80},
+ "result": "ok",
+ "draft": "Done: Auto, heat 70, cool 80."}</pre>
+Kept only if every number survives and it doesn't claim something that didn't happen; otherwise the template.</div></div></div>
+
+<div class="step never"><h2>Never sent anywhere</h2>
+<ul><li>To Laya: no chat history, no identity, no results.</li>
+<li>To Qwen: only the decision already made and its result. Qwen never chooses or changes an action.</li>
+<li>Off the PC: only the lights/thermostat command itself (to Govee or SmartRent). No chat text leaves the PC unless you tap <b>Send</b> to Claude.</li></ul></div>
+</body></html>

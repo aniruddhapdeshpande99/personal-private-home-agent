@@ -1,0 +1,19 @@
+[Unit]
+Description=svengali-remote host bridge (Unix socket for the app container; fixed typed actions)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# The app mounts this directory; create it before the app starts and keep it across bridge restarts.
+RuntimeDirectory=svengali-bridge
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+Environment=PATH=%h/.local/state/omarchy/agent-accounts/bin:%h/.local/bin:/usr/local/bin:/usr/bin
+# Environment=BRIDGE_CAMERA=/dev/v4l/by-id/usb-<your-camera>-video-index0
+ExecStart=/usr/bin/python3 -I %h/.local/share/svengali-remote/bridge.py
+WorkingDirectory=%h/Work
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

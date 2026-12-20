@@ -1,0 +1,15 @@
+[Unit]
+Description=Claude Code Remote Control ("home") in ~/Work
+# Server mode exits after ~10 min without network; Restart brings it back.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Work
+Environment=PATH=%h/.local/state/omarchy/agent-accounts/bin:%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=%h/.local/state/omarchy/agent-accounts/bin/claude remote-control --name home --permission-mode default --settings %h/.config/svengali-remote/rc-settings.json
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+# Qwen3-1.7B Q8 reply writer (llama.cpp server, GPU). Never started at boot: the app's toggle starts it after
+# unloading Superwhisper's models, and stops it before loading them again.
+[Unit]
+Description=Qwen reply writer (GPU, 127.0.0.1:8792)
+
+[Container]
+# ghcr.io/ggml-org/llama.cpp:server-cuda, pinned by digest
+Image=ghcr.io/ggml-org/llama.cpp@sha256:9fc5d9d600536164b454a6594d0444b5264c7fadf97950df5023e78455419f01
+ContainerName=qwen
+PublishPort=127.0.0.1:8792:8080
+Volume=%h/.local/share/svengali-remote/qwen:/models:ro
+AddDevice=nvidia.com/gpu=all
+Exec=-m /models/Qwen3-1.7B-Q8_0.gguf --host 0.0.0.0 --port 8080 -ngl 99 -c 4096 --jinja --parallel 1
+NoNewPrivileges=true
+DropCapability=all
+
+[Service]
+Restart=on-failure
+RestartSec=10
+
+[Quadlet]
+# Loopback only: skip the wait-for-network-online that times out (90 s) on this PC.
+DefaultDependencies=false
