@@ -21,10 +21,10 @@ force-push or pushing to `main`; editing `~/.config/svengali-remote/` or systemd
   The front door lock is read-only (`lights lock`). SmartRent readings are "last known".
 - `lights pause` stops all home control; `lights resume` undoes it.
 - Jellyfin is on demand: `jf status`, `jf up --no-browser`, `jf down`. Never scan
-  libraries. Over Tailscale it is `http://pc:8096` (tailnet only).
+  libraries. Over Tailscale it is `http://<pc>:8096` (tailnet only).
 
 ## Recovery
-If the Claude login breaks, the Rescue page (`http://pc:8444`)
+If the Claude login breaks, the Rescue page (`http://<pc>:8444`)
 can restart this service and log Claude in again. Notes: `~/Misc/Agent_Notes/`.
 
 ## Building

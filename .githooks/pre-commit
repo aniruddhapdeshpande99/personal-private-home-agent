@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block secrets and personal details (see CLAUDE.md, "Privacy").
+exec python3 -I "$(git rev-parse --show-toplevel)/tools/privacy_check.py" --staged

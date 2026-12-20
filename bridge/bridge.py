@@ -198,7 +198,7 @@ ACTIONS = {
     "cam.live_off": None,
 }
 
-CAMERA = os.environ.get("BRIDGE_CAMERA", "/dev/video0")  # set a /dev/v4l/by-id/ path in the unit file
+CAMERA = os.environ.get("BRIDGE_CAMERA", "/dev/video0")  # real by-id path: ~/.config/svengali-remote/bridge.env
 LIVE_UNIT = "svengali-cam-live"
 CAMERA_LOCK = threading.Lock()  # one camera call at a time: the bridge serves each request on its own thread
 

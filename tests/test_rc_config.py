@@ -67,5 +67,9 @@ class RcInstructionsUrlTest(unittest.TestCase):
     def test_urls_match_serve(self):
         text = (ROOT / "rc" / "CLAUDE.md").read_text()
         self.assertNotIn("https://", text)
-        self.assertIn("http://pc:8444", text)
-        self.assertIn("http://pc:8096", text)
+        self.assertIn("http://<pc>:8444", text)
+        self.assertIn("http://<pc>:8096", text)
+
+    def test_installer_fills_in_the_hostname(self):
+        script = (ROOT / "install-rc.sh").read_text()
+        self.assertIn('sed "s/<pc>/$host/g"', script)  # the real name is never in the repo

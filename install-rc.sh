@@ -13,10 +13,15 @@ install -m 444 "$here/rc/rc-settings.json" "$conf/rc-settings.json"
 install -d "$unit_dir"
 install -m 644 "$here/rc/claude-rc.service" "$unit_dir/claude-rc.service"
 
-if [[ -e "$HOME/Work/CLAUDE.md" ]] && ! cmp -s "$here/rc/CLAUDE.md" "$HOME/Work/CLAUDE.md"; then
+# The repo keeps "<pc>"; the real tailnet hostname is filled in here, never committed.
+host=$(tailscale status --json | python3 -c "import json,sys;print(json.load(sys.stdin)['Self']['DNSName'].split('.')[0])")
+rendered=$(mktemp)
+sed "s/<pc>/$host/g" "$here/rc/CLAUDE.md" > "$rendered"
+if [[ -e "$HOME/Work/CLAUDE.md" ]] && ! cmp -s "$rendered" "$HOME/Work/CLAUDE.md"; then
   cp "$HOME/Work/CLAUDE.md" "$HOME/Work/CLAUDE.md.bak.$(date +%s)"
 fi
-install -m 644 "$here/rc/CLAUDE.md" "$HOME/Work/CLAUDE.md"
+install -m 644 "$rendered" "$HOME/Work/CLAUDE.md"
+rm -f "$rendered"
 
 systemctl --user daemon-reload
 systemctl --user enable claude-rc.service

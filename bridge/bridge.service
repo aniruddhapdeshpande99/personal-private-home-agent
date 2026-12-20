@@ -9,7 +9,8 @@ RuntimeDirectory=svengali-bridge
 RuntimeDirectoryMode=0700
 RuntimeDirectoryPreserve=yes
 Environment=PATH=%h/.local/state/omarchy/agent-accounts/bin:%h/.local/bin:/usr/local/bin:/usr/bin
-# Environment=BRIDGE_CAMERA=/dev/v4l/by-id/usb-<your-camera>-video-index0
+# Optional, untracked: BRIDGE_CAMERA=/dev/v4l/by-id/usb-<your-camera>-video-index0
+EnvironmentFile=-%h/.config/svengali-remote/bridge.env
 ExecStart=/usr/bin/python3 -I %h/.local/share/svengali-remote/bridge.py
 WorkingDirectory=%h/Work
 Restart=always
